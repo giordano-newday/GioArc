@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Node (if ever added)
+node_modules/
+package-lock.json
+
+# Chrome extension build artifacts
+*.crx
+*.pem
+*.zip

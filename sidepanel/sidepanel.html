@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GioArc</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- Command Bar Overlay -->
+  <div id="command-bar-overlay" class="command-bar-overlay hidden">
+    <div class="command-bar">
+      <input type="text" id="command-input" placeholder="Search tabs, bookmarks, or the web…" autocomplete="off" spellcheck="false" />
+      <div id="command-results" class="command-results"></div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- Pinned tabs (icon grid like Arc) -->
+    <section id="pinned-section" class="section pinned-section">
+      <div id="pinned-grid" class="pinned-grid"></div>
+    </section>
+
+    <!-- Bookmarks / Spaces -->
+    <section id="bookmarks-section" class="section">
+      <h2 class="section-header" data-section="bookmarks">
+        <span class="caret open">▸</span>
+        <span class="section-label">Spaces</span>
+      </h2>
+      <div class="section-body open" id="bookmarks-list"></div>
+    </section>
+
+    <!-- Open Tabs -->
+    <section id="tabs-section" class="section">
+      <h2 class="section-header">
+        <span class="section-label">Open Tabs</span>
+        <span id="tab-count" class="count-badge">0</span>
+      </h2>
+      <div class="section-body open" id="tabs-list"></div>
+    </section>
+  </div>
+
+  <!-- Settings Footer -->
+  <footer id="settings-footer" class="settings-footer">
+    <div class="setting-row">
+      <label class="toggle-label">
+        <span>Auto-close after</span>
+        <select id="idle-timeout">
+          <option value="1">1h</option>
+          <option value="4">4h</option>
+          <option value="8">8h</option>
+          <option value="12">12h</option>
+          <option value="24" selected>24h</option>
+          <option value="48">48h</option>
+          <option value="72">72h</option>
+        </select>
+      </label>
+      <label class="toggle-label">
+        <input type="checkbox" id="auto-close-enabled" checked />
+        <span class="toggle-switch"></span>
+      </label>
+    </div>
+    <div class="shortcut-hint">Ctrl+Shift+T to search · Tip: Move sidebar to left in Chrome Settings → Side panel</div>
+  </footer>
+
+  <!-- Context menu -->
+  <div id="context-menu" class="context-menu hidden">
+    <button id="ctx-pin">📌 Pin (prevent auto-close)</button>
+    <button id="ctx-pin-to-top">📌 Pin to top</button>
+    <button id="ctx-close">✕ Close tab</button>
+    <button id="ctx-edit-pinned">✏️ Edit</button>
+    <button id="ctx-unpin">📌 Unpin</button>
+  </div>
+
+  <!-- Edit Pinned Bookmark Modal -->
+  <div id="edit-modal" class="edit-modal hidden">
+    <div class="edit-modal-content">
+      <h3>Edit Pinned Bookmark</h3>
+      <label>Title</label>
+      <input type="text" id="edit-title" />
+      <label>URL</label>
+      <input type="text" id="edit-url" />
+      <label>Icon</label>
+      <div id="icon-picker" class="icon-picker"></div>
+      <div class="edit-actions">
+        <button id="edit-save" class="edit-btn save">Save</button>
+        <button id="edit-cancel" class="edit-btn cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
