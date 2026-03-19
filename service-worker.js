@@ -51,17 +51,19 @@ const DEFAULT_PINNED = [
 // Initialisation
 // ---------------------------------------------------------------------------
 
-chrome.runtime.onInstalled.addListener(async () => {
+chrome.runtime.onInstalled.addListener(async (details) => {
   // Seed default settings if not already stored
   const { settings } = await chrome.storage.local.get('settings');
   if (!settings) {
     await chrome.storage.local.set({ settings: DEFAULT_SETTINGS });
   }
 
-  // Seed default pinned bookmarks if not already stored
-  const { pinnedBookmarks } = await chrome.storage.local.get('pinnedBookmarks');
-  if (!pinnedBookmarks) {
-    await chrome.storage.local.set({ pinnedBookmarks: DEFAULT_PINNED });
+  // Only seed default pinned bookmarks on first install — never overwrite user changes
+  if (details.reason === 'install') {
+    const { pinnedBookmarks } = await chrome.storage.local.get('pinnedBookmarks');
+    if (!pinnedBookmarks || pinnedBookmarks.length === 0) {
+      await chrome.storage.local.set({ pinnedBookmarks: DEFAULT_PINNED });
+    }
   }
 
   // Snapshot all currently open tabs so we track them from the start
